@@ -1,5 +1,9 @@
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
+
+FIGURES_DIR = Path(__file__).resolve().parent.parent / "figures"
 
 # ============================================================
 # Fixed baseline model: x_{t+1} = A x_t
@@ -61,5 +65,6 @@ ax.text(
 )
 
 plt.tight_layout()
-fig.savefig("fixed_baseline_model.png", dpi=300, bbox_inches="tight")
+FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+fig.savefig(FIGURES_DIR / "fixed_baseline_model.png", dpi=300, bbox_inches="tight")
 plt.show()

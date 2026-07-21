@@ -1,6 +1,10 @@
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, FFMpegWriter, PillowWriter
+
+FIGURES_DIR = Path(__file__).resolve().parent.parent / "figures"
 
 # ============================================================
 # Fixed baseline model: x_{t+1} = A x_t
@@ -93,7 +97,8 @@ plt.tight_layout()
 
 # Save final-frame PNG for paper
 update(T)
-fig.savefig("fixed_baseline_model.png", dpi=300, bbox_inches="tight")
+FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+fig.savefig(FIGURES_DIR / "fixed_baseline_model.png", dpi=300, bbox_inches="tight")
 
 plt.show()
 

@@ -1,6 +1,10 @@
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
+
+FIGURES_DIR = Path(__file__).resolve().parent.parent / "figures"
 
 # ============================================================
 # 1. Regime matrices
@@ -115,6 +119,7 @@ ax.legend(
 plt.tight_layout()
 
 # Save static figure for paper
-fig.savefig("random_switching_path.png", dpi=300, bbox_inches="tight")
+FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+fig.savefig(FIGURES_DIR / "random_switching_path.png", dpi=300, bbox_inches="tight")
 
 plt.show()

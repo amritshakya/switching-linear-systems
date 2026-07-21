@@ -1,5 +1,9 @@
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
+
+FIGURES_DIR = Path(__file__).resolve().parent.parent / "figures"
 
 # ============================================================
 # Matrices
@@ -129,5 +133,6 @@ axes[2].text(
 )
 
 plt.tight_layout()
-fig.savefig("stable_vs_alternating.png", dpi=300, bbox_inches="tight")
+FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+fig.savefig(FIGURES_DIR / "stable_vs_alternating_vertical.png", dpi=300, bbox_inches="tight")
 plt.show()
