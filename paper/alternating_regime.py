@@ -5,6 +5,9 @@ import matplotlib.pyplot as plt
 
 FIGURES_DIR = Path(__file__).resolve().parent.parent / "figures"
 
+def spectral_radius(A):
+    return np.max(np.abs(np.linalg.eigvals(A)))
+
 # ============================================================
 # Matrices
 # ============================================================
@@ -21,6 +24,10 @@ A2 = np.array([
 
 x0 = np.array([1.0, 1.0])
 T = 25
+
+rho_A1 = spectral_radius(A1)
+rho_A2 = spectral_radius(A2)
+rho_A2A1 = spectral_radius(A2 @ A1)
 
 # ============================================================
 # Simulation helpers
@@ -110,7 +117,7 @@ axes[2].set_xlabel("time step", fontsize=11)
 
 axes[0].text(
     0.03, 0.90,
-    r"$\rho(A_1)=0.5<1$",
+    rf"$\rho(A_1)={rho_A1:.3g}<1$",
     transform=axes[0].transAxes,
     fontsize=10,
     bbox=dict(boxstyle="round,pad=0.3", facecolor="white", alpha=0.9)
@@ -118,7 +125,7 @@ axes[0].text(
 
 axes[1].text(
     0.03, 0.90,
-    r"$\rho(A_2)=0.5<1$",
+    rf"$\rho(A_2)={rho_A2:.3g}<1$",
     transform=axes[1].transAxes,
     fontsize=10,
     bbox=dict(boxstyle="round,pad=0.3", facecolor="white", alpha=0.9)
@@ -126,7 +133,7 @@ axes[1].text(
 
 axes[2].text(
     0.03, 0.90,
-    r"$\rho(A_2A_1)\approx 4.486>1$",
+    rf"$\rho(A_2A_1)\approx {rho_A2A1:.3f}>1$",
     transform=axes[2].transAxes,
     fontsize=10,
     bbox=dict(boxstyle="round,pad=0.3", facecolor="white", alpha=0.9)

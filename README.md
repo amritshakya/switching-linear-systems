@@ -35,7 +35,9 @@ Markov chain (with a persistence-heavy transition matrix `P`) rather than a
 fixed alternation, using economically-flavored "expansion" and "recession"
 matrices. It plots the state norm over time with the active regime shaded,
 showing how the trajectory responds as the system switches stochastically
-between regimes.
+between regimes. The regime path is generated with a fixed random seed
+(`np.random.default_rng(4)`), so the simulated path — and the resulting
+figure — is reproducible across runs.
 
 ## Repository layout
 
@@ -45,11 +47,13 @@ between regimes.
   simulations, plus the Markov-switching demo, intended for live/talk use;
   some also save a static PNG (e.g. the final animation frame) for reuse in
   a paper.
-- **`figures/`** — output directory for all generated PNGs:
-  - `fixed_baseline_model.png`
-  - `stable_vs_alternating_vertical.png`
-  - `stable_vs_alternating_horizontal.png`
-  - `random_switching_path.png`
+- **`figures/`** — output directory for all generated PNGs, each produced by
+  one script:
+  - `fixed_baseline_model.png` — `paper/fixed_linear_model.py` or
+    `presentation/fixed_linear_model.py`
+  - `stable_vs_alternating_vertical.png` — `paper/alternating_regime.py`
+  - `stable_vs_alternating_horizontal.png` — `presentation/alternating_regime.py`
+  - `random_switching_path.png` — `presentation/random_regime_switch.py`
 
 ## Running the scripts
 

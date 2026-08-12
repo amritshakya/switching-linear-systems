@@ -5,6 +5,9 @@ import matplotlib.pyplot as plt
 
 FIGURES_DIR = Path(__file__).resolve().parent.parent / "figures"
 
+def spectral_radius(A):
+    return np.max(np.abs(np.linalg.eigvals(A)))
+
 # ============================================================
 # Fixed baseline model: x_{t+1} = A x_t
 # ============================================================
@@ -16,6 +19,8 @@ A = np.array([
 
 x0 = np.array([1.0, 1.0])
 T = 25
+
+rho_A = spectral_radius(A)
 
 def simulate_fixed(A, x0, T):
     x = np.zeros((T + 1, 2))
@@ -52,7 +57,7 @@ text = (
     "A = [[0.5, 2.0],\n"
     "     [0.0, 0.5]]\n"
     "eigenvalues: 0.5, 0.5\n"
-    r"$\rho(A)=0.5<1$"
+    rf"$\rho(A)={rho_A:.3g}<1$"
 )
 
 ax.text(

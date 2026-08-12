@@ -1,6 +1,13 @@
+from pathlib import Path
+
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, FFMpegWriter, PillowWriter
+
+FIGURES_DIR = Path(__file__).resolve().parent.parent / "figures"
+
+def spectral_radius(A):
+    return np.max(np.abs(np.linalg.eigvals(A)))
 
 # ============================================================
 # 1. Matrices
@@ -18,6 +25,10 @@ A2 = np.array([
 
 x0 = np.array([1.0, 1.0])
 T = 25
+
+rho_A1 = spectral_radius(A1)
+rho_A2 = spectral_radius(A2)
+rho_A2A1 = spectral_radius(A2 @ A1)
 
 # ============================================================
 # 2. Simulation helpers
@@ -134,7 +145,7 @@ for i, ax in enumerate(axes):
 # Add spectral radius notes
 axes[0].text(
     0.03, 0.20,
-    r"$\rho(A_1)=0.5<1$",
+    rf"$\rho(A_1)={rho_A1:.3g}<1$",
     transform=axes[0].transAxes,
     fontsize=10,
     bbox=dict(facecolor="white", alpha=0.85, edgecolor="none")
@@ -142,7 +153,7 @@ axes[0].text(
 
 axes[1].text(
     0.03, 0.20,
-    r"$\rho(A_2)=0.5<1$",
+    rf"$\rho(A_2)={rho_A2:.3g}<1$",
     transform=axes[1].transAxes,
     fontsize=10,
     bbox=dict(facecolor="white", alpha=0.85, edgecolor="none")
@@ -150,7 +161,7 @@ axes[1].text(
 
 axes[2].text(
     0.03, 0.20,
-    r"$\rho(A_2A_1)\approx 4.486>1$",
+    rf"$\rho(A_2A_1)\approx {rho_A2A1:.3f}>1$",
     transform=axes[2].transAxes,
     fontsize=10,
     bbox=dict(facecolor="white", alpha=0.85, edgecolor="none")
@@ -215,6 +226,12 @@ anim = FuncAnimation(
 )
 
 plt.tight_layout()
+
+# Save final-frame PNG for paper
+update(T)
+FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+fig.savefig(FIGURES_DIR / "stable_vs_alternating_horizontal.png", dpi=300, bbox_inches="tight")
+
 plt.show()
 
 # ============================================================
